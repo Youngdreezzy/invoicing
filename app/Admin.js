@@ -10,11 +10,27 @@ export default function Admin({ data, onSaved }) {
   const up = (fn) => setS((p) => { const n = structuredClone(p); fn(n); return n; });
   const field = (label, get, put, type = 'text') => (
     <div><label>{label}</label><input type={type} value={get} onChange={(e) => up((n) => put(n, e.target.value))} /></div>);
+
   const readImg = (k, file) => {
     if (!file) return;
-    if (file.size > 450000) return setErr('Image too large. Keep it under 450 KB (PNG or JPG).');
-    const r = new FileReader(); r.onload = () => setImgs((p) => ({ ...p, [k]: r.result })); r.readAsDataURL(file);
+    setErr('');
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const sc = Math.min(1, 900 / img.width);
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * sc);
+      cv.height = Math.round(img.height * sc);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      const data = cv.toDataURL('image/png');
+      URL.revokeObjectURL(url);
+      if (data.length > 650000) return setErr('Image is too detailed. Use a smaller or simpler image.');
+      setImgs((p) => ({ ...p, [k]: data }));
+    };
+    img.onerror = () => setErr('This file could not be read as an image. Use a PNG or JPG.');
+    img.src = url;
   };
+  
   const save = async () => {
     setErr(''); setMsg('');
     try { await api('/api/settings', { method: 'PUT', body: { settings: S, next, ...imgs } }); setMsg('Settings saved.'); setImgs({}); onSaved(); }
