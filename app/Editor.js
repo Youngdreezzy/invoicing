@@ -65,6 +65,7 @@ export default function Editor({ id, settings: { settings: S, next }, onOpen }) 
               <select value="" onChange={(e) => fromCatalog(i, e.target.value)}><option value="">Choose…</option>
                 {S.catalog.map((x) => <option key={x.name}>{x.name}</option>)}</select></div>
             <div className="w3"><label>Dates</label><input value={it.dateText} placeholder="e.g. Dec 13th - Dec 19th, 2026" onChange={(e) => setItem(i, { dateText: e.target.value })} /></div>
+            <div className="w3"><label>Guest name (optional)</label><input value={it.guest || ''} placeholder="e.g. Mr. Ade Bello" onChange={(e) => setItem(i, { guest: e.target.value })} /></div>
             <div className="w3"><label>Details</label><input value={it.desc} placeholder="Royal Room (RM 115)" onChange={(e) => setItem(i, { desc: e.target.value })} /></div>
             <div><label>Rate</label><input type="number" value={it.rate} onChange={(e) => setItem(i, { rate: e.target.value })} /></div>
             <div><label>Room/PAX</label><input type="number" value={it.qty} onChange={(e) => setItem(i, { qty: e.target.value })} /></div>
