@@ -12,7 +12,7 @@ export default function Editor({ id, settings: { settings: S, next }, onOpen }) 
   useEffect(() => {
     if (id) api('/api/docs/' + id).then((j) => setD(j.doc));
     else setD({ type: 'proforma', date: today(), clientName: '', clientAddress: '', greeting: S.greeting, items: [{ ...blankItem }],
-      discountType: 'none', discountValue: 0, applyTax: false, showBank: true, note: '', refText: '', extras: {} });
+      discountType: 'none', discountValue: 0, applyTax: false, deposit: 0, showBank: true, note: '', refText: '', extras: {} });
   }, [id]);
   if (!d) return <p>Loading…</p>;
 
@@ -84,6 +84,7 @@ export default function Editor({ id, settings: { settings: S, next }, onOpen }) 
         <div><label>Discount</label>
           <div className="row"><select style={{ flex: 1 }} value={d.discountType} onChange={(e) => set('discountType', e.target.value)}>
             <option value="none">None</option><option value="percent">Percent (%)</option><option value="fixed">Fixed amount</option></select>
+            <div><label>Deposit paid (optional)</label><input type="number" value={d.deposit || 0} onChange={(e) => set('deposit', e.target.value)} /></div>
             {d.discountType !== 'none' && <input style={{ flex: 1 }} type="number" value={d.discountValue} onChange={(e) => set('discountValue', e.target.value)} />}</div></div>
         <div><label>Options</label>
           <label className="chk"><input type="checkbox" checked={d.applyTax} onChange={(e) => set('applyTax', e.target.checked)} />Apply VAT / SVC ({S.vatRate}% / {S.svcRate}%)</label>
@@ -96,6 +97,8 @@ export default function Editor({ id, settings: { settings: S, next }, onOpen }) 
         {c.discount > 0 && <div><span>Discount</span><span>- {fmt(c.discount)}</span></div>}
         {d.applyTax && <><div><span>VAT ({S.vatRate}%)</span><span>{fmt(c.vat)}</span></div><div><span>SVC ({S.svcRate}%)</span><span>{fmt(c.svc)}</span></div></>}
         <div className="g"><span>Total</span><span>{fmt(c.total)}</span></div>
+        {c.deposit > 0 && <><div><span>Less: Deposit</span><span>- {fmt(c.deposit)}</span></div>
+        <div className="g"><span>Balance Due</span><span>{fmt(c.balance)}</span></div></>}
       </div>
     </div>
 
