@@ -49,6 +49,8 @@ export default function Editor({ id, settings: { settings: S, next }, onOpen }) 
       </div>
       <div style={{ marginTop: '.7rem' }}><label>Client address (optional)</label>
         <textarea rows={2} value={d.clientAddress} onChange={(e) => set('clientAddress', e.target.value)} /></div>
+      <div style={{ marginTop: '.7rem' }}><label>Letter text (optional, prints under the greeting)</label>
+        <textarea rows={4} maxLength={1200} value={d.intro || ''} placeholder="e.g. We hereby request for the sum of … being expenditure incurred on … Kindly find below the details of the bill." onChange={(e) => set('intro', e.target.value)} /></div>
       {(S.extraFields.length > 0 || d.refText) && <div className="grid" style={{ marginTop: '.7rem' }}>
         {S.extraFields.map((f) => <div key={f.key}><label>{f.label}</label>
           <input value={d.extras[f.key] || ''} onChange={(e) => set('extras', { ...d.extras, [f.key]: e.target.value })} /></div>)}

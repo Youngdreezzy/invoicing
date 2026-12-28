@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { api } from './api';
 
 export default function Admin({ data, onSaved }) {
-  const [S, setS] = useState(() => structuredClone(data.settings));
+  const [S, setS] = useState(() => structuredClone(data.settings));``
   const [next, setNext] = useState({ ...data.next });
   const [imgs, setImgs] = useState({});
   const [msg, setMsg] = useState(''); const [err, setErr] = useState('');
